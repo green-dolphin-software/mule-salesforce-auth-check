@@ -1,0 +1,11 @@
+<project>
+  <properties><sf.version>12.1.0</sf.version></properties>
+  <dependencies>
+    <dependency>
+      <groupId>com.mulesoft.connectors</groupId>
+      <artifactId>mule-salesforce-connector</artifactId>
+      <version>${sf.version}</version>
+      <classifier>mule-plugin</classifier>
+    </dependency>
+  </dependencies>
+</project>

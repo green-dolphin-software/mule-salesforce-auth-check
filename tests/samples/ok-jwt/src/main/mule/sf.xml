@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mule xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:salesforce="http://www.mulesoft.org/schema/mule/salesforce">
+  <salesforce:sfdc-config name="SF">
+    <salesforce:jwt-connection consumerKey="${sf.key}" keyStore="${sf.ks}" storePassword="${sf.ksp}" principal="${sf.user}"/>
+  </salesforce:sfdc-config>
+</mule>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mule xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:salesforce="http://www.mulesoft.org/schema/mule/salesforce">
+  <salesforce:sfdc-config name="SF">
+    <salesforce:oauth-user-pass-connection consumerKey="${sf.key}" consumerSecret="${sf.secret}"
+        username="${sf.user}" password="${sf.pass}"/>
+  </salesforce:sfdc-config>
+</mule>

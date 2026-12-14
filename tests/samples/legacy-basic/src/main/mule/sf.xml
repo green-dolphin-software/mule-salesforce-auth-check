@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mule xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:salesforce="http://www.mulesoft.org/schema/mule/salesforce">
+  <!-- <salesforce:basic-connection username="commented-out"/> -->
+  <salesforce:sfdc-config name="SF">
+    <salesforce:basic-connection username="TEST-USER-NOT-REAL"
+        password="TEST-SECRET-NOT-REAL" securityToken="${sf.token}"/>
+  </salesforce:sfdc-config>
+</mule>
