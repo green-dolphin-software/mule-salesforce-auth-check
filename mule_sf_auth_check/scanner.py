@@ -52,6 +52,13 @@ RULES = {
                "access tokens for named users' so Salesforce returns an opaque token.",
         "sources": [SRC_MULE_STUDIO],
     },
+    "SF-OK": {
+        "severity": "ok",
+        "title": "No action needed for these retirements",
+        "deadline": "none",
+        "fix": "none",
+        "sources": [SRC_MULE_NOTES],
+    },
     "SF-HARDCODED-SECRET": {
         "severity": "check",
         "title": "Credential attribute holds a literal value instead of a ${property} or secure:: placeholder",
@@ -69,7 +76,12 @@ ELEMENT_KIND = {
     "oauth-user-pass-connection": "userpass",
     "oauth-username-password-connection": "userpass",
     "jwt-connection": "jwt",
+    "oauth-client-credentials-connection": "ok-cc",
+    "saml-connection": "ok-saml",
+    "oauth-saml-connection": "ok-saml",
+    "config-with-oauth-connection": "ok-oauth2",
 }
+OK_LABEL = {"ok-cc": "OAuth Client Credentials", "ok-saml": "OAuth SAML", "ok-oauth2": "OAuth 2.0 (authorization code)"}
 
 
 @dataclass
@@ -140,6 +152,10 @@ def scan_xml(path: Path, rel: str, connector_major) -> list:
                     out.append(_make("SF-UP-REMOVED-V12", rel, i, el))
             elif kind == "basic":
                 out.append(_make("SF-BASIC-LOGIN", rel, i, el))
+            elif kind.startswith("ok-"):
+                f = _make("SF-OK", rel, i, el)
+                f.title = "%s connection: no action needed" % OK_LABEL[kind]
+                out.append(f)
             elif kind == "jwt":
                 out.append(_make("SF-JWT-NAMED-USER-TOKEN", rel, i, el))
             if kind in ("basic", "userpass"):

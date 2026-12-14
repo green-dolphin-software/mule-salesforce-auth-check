@@ -23,16 +23,22 @@ def main(argv=None) -> int:
     if a.json:
         print(json.dumps([f.to_dict() for f in findings], indent=2))
     else:
-        for f in findings:
+        for f in (x for x in findings if x.severity != "ok"):
             print("[%s] %s  %s:%d  <%s>" % (f.severity.upper(), f.rule, f.file, f.line, f.element))
             print("    %s" % f.title)
             print("    deadline: %s" % f.deadline)
             print("    fix: %s" % f.fix)
             for s in f.sources:
                 print("    source: %s" % s)
-        brk = sum(1 for f in findings if f.severity == "break")
-        print("\n%d finding(s), %d will break. Credential values are never read into this report."
-              % (len(findings), brk))
+        oks = [f for f in findings if f.severity == "ok"]
+        todo = [f for f in findings if f.severity != "ok"]
+        brk = sum(1 for f in todo if f.severity == "break")
+        if oks:
+            print("No action needed:")
+            for f in oks:
+                print("  %s:%d  <%s>  %s" % (f.file, f.line, f.element, f.title.split(":")[0]))
+        print("\n%d finding(s), %d will break, %d connection(s) need no action. "
+              "Credential values are never read into this report." % (len(todo), brk, len(oks)))
     return 1 if any(f.severity == "break" for f in findings) else 0
 
 

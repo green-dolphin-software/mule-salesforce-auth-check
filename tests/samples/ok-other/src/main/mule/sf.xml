@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mule xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:salesforce="http://www.mulesoft.org/schema/mule/salesforce">
+  <salesforce:sfdc-config name="CC">
+    <salesforce:oauth-client-credentials-connection clientId="${sf.id}" clientSecret="${sf.secret}" tokenUrl="${sf.url}"/>
+  </salesforce:sfdc-config>
+  <salesforce:sfdc-config name="SAML">
+    <salesforce:saml-connection consumerKey="${sf.key}" keyStore="${sf.ks}" storePassword="${sf.ksp}" principal="${sf.user}"/>
+  </salesforce:sfdc-config>
+  <salesforce:sfdc-config name="AC">
+    <salesforce:config-with-oauth-connection consumerKey="${sf.key}" consumerSecret="${sf.secret}"/>
+  </salesforce:sfdc-config>
+</mule>

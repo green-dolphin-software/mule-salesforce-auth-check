@@ -24,8 +24,33 @@ Exit code 1 if anything will break, 0 otherwise. The tool reads `pom.xml` and Mu
 | `SF-BASIC-LOGIN` Basic Authentication (SOAP `login()`) | Summer '27 | OAuth JWT |
 | `SF-JWT-NAMED-USER-TOKEN` JWT connection (check, not a break) | setup check | see below |
 | `SF-HARDCODED-SECRET` literal credential attribute | hygiene | secure property file |
+| OAuth Client Credentials, OAuth SAML, OAuth 2.0 (authorization code) connections | none | no action needed (listed in the summary) |
 
-Limits: it matches the element names `basic-connection`, `oauth-user-pass-connection` and `jwt-connection` inside the Salesforce connector namespace. These match the connection names in connector 11.4.0. It cannot see the Salesforce side (which Connected App or External Client App you use) and does not read properties files.
+Limits: it matches the element names `basic-connection`, `oauth-user-pass-connection`, `jwt-connection`, `oauth-client-credentials-connection`, `saml-connection` (or `oauth-saml-connection`) and `config-with-oauth-connection` inside the Salesforce connector namespace. These match the connection names in connector 11.4.0. It cannot see the Salesforce side (which Connected App or External Client App you use) and does not read properties files.
+
+## Sample output
+
+From two invented sample projects (a username-password app on connector 12, and an app using the three no-action connection types):
+
+```
+[BREAK] SF-UP-RETIRED  userpass-v12/src/main/mule/sf.xml:4  <salesforce:oauth-user-pass-connection>
+    OAuth username-password login stops working
+    deadline: 2027-02-20
+    fix: Move to OAuth JWT (or Client Credentials) with an External Client App; see the README migration guide.
+    source: https://trailhead.salesforce.com/content/learn/modules/salesforce-architect-certification-maintenance-winter-27/discover-whats-new-with-platform-identity-and-access-management-for-winter-27
+    source: https://docs.mulesoft.com/release-notes/connector/salesforce-connector-release-notes-mule-4
+[BREAK] SF-UP-REMOVED-V12  userpass-v12/src/main/mule/sf.xml:4  <salesforce:oauth-user-pass-connection>
+    Connector 12+ removed the username-password connection; the app fails to deploy
+    deadline: connector 12.0.0 (2026-07-21)
+    fix: Replace the connection with OAuth JWT before upgrading the connector.
+    source: https://docs.mulesoft.com/release-notes/connector/salesforce-connector-release-notes-mule-4
+No action needed:
+  ok-other/src/main/mule/sf.xml:4  <salesforce:oauth-client-credentials-connection>  OAuth Client Credentials connection
+  ok-other/src/main/mule/sf.xml:7  <salesforce:saml-connection>  OAuth SAML connection
+  ok-other/src/main/mule/sf.xml:10  <salesforce:config-with-oauth-connection>  OAuth 2.0 (authorization code) connection
+
+2 finding(s), 2 will break, 3 connection(s) need no action. Credential values are never read into this report.
+```
 
 ## Migration guide: username-password / Basic to JWT
 

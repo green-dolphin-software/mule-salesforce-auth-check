@@ -29,6 +29,14 @@ class T(unittest.TestCase):
     def test_userpass_v12(self):
         self.assertEqual([r for r, _ in rules("userpass-v12")], ["SF-UP-REMOVED-V12", "SF-UP-RETIRED"])
 
+    def test_ok_connections(self):
+        self.assertEqual([r for r, _ in rules("ok-other")], ["SF-OK"] * 3)
+        p = subprocess.run([sys.executable, "-m", "mule_sf_auth_check", str(S / "ok-other")], cwd=ROOT,
+                           capture_output=True, text=True)
+        self.assertEqual(p.returncode, 0)
+        self.assertIn("No action needed:", p.stdout)
+        self.assertIn("0 finding(s), 0 will break, 3 connection(s) need no action", p.stdout)
+
     def test_cli_exit_and_no_secret_output(self):
         p = subprocess.run([sys.executable, "-m", "mule_sf_auth_check", str(S)], cwd=ROOT,
                            capture_output=True, text=True)
