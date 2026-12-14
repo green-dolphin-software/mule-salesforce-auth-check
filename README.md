@@ -4,6 +4,8 @@ A free command-line checker that lists every Salesforce login in your Mule 4 app
 
 By Green Dolphin Software.
 
+The deadlines explained in plain words: [MuleSoft and Salesforce login deadlines](https://greendolphin.ai/blog/mulesoft-salesforce-login-deadlines).
+
 ## Run it
 
 Needs Python 3.9+, nothing to install.
