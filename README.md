@@ -102,6 +102,8 @@ Steps:
 
 License: MIT, Copyright (c) 2026 Green Dolphin Software.
 
+Want us to do the check for you at a fixed price? [See the Mule Salesforce login check service](https://greendolphin.ai/services/mulesoft-salesforce-login-check?utm_source=mulesoft&utm_medium=plugin&utm_campaign=mule-salesforce-auth-check)
+
 ---
 **Built by [Green Dolphin Software](https://greendolphin.ai)** - we build integrations and plugins for Salesforce, MuleSoft and the tools around them.
 Need a custom plugin or an integration built? [Tell us about your project](https://greendolphin.ai/intake?utm_source=mulesoft&utm_medium=plugin&utm_campaign=mule-salesforce-auth-check)
