@@ -16,6 +16,7 @@ SKIP_DIRS = {"target", ".git", "node_modules", ".mule", ".idea"}
 SRC_MULE_NOTES = "https://docs.mulesoft.com/release-notes/connector/salesforce-connector-release-notes-mule-4"
 SRC_MULE_REF = "https://docs.mulesoft.com/salesforce-connector/latest/salesforce-connector-reference"
 SRC_MULE_STUDIO = "https://docs.mulesoft.com/salesforce-connector/latest/salesforce-connector-studio"
+SRC_SF_LOGIN = "https://help.salesforce.com/s/articleView?id=005132110&type=1"
 SRC_SF_TRAILHEAD = ("https://trailhead.salesforce.com/content/learn/modules/"
                     "salesforce-architect-certification-maintenance-winter-27/"
                     "discover-whats-new-with-platform-identity-and-access-management-for-winter-27")
@@ -38,11 +39,15 @@ RULES = {
     },
     "SF-BASIC-LOGIN": {
         "severity": "break",
-        "title": "Basic Authentication uses SOAP login(), retired for API 31-64 in Summer '27",
-        "deadline": "Summer '27 release",
-        "fix": "Migrate Basic Authentication to OAuth JWT. Connector 11.3.0+ also refuses Basic "
+        "title": "Basic Authentication uses SOAP login(): new rules from Dec 1 2026, removed in Summer '27",
+        "deadline": "Dec 1 2026 (Use Any API Auth permission, in force); Dec 15 2026 sandboxes / "
+                    "Jan 31 2027 production (broad login IP range needs a security token or mutual TLS; "
+                    "SOAP login() switched off after 6 months without a call); Summer '27 (removed in API 31-64)",
+        "fix": "Migrate to OAuth JWT with an external client app. Interim: assign 'Use Any API Auth' to the "
+               "integration user, append the security token to the password or narrow the login IP range, and "
+               "keep one login() call at least every 6 months. Connector 11.3.0+ also refuses Basic "
                "Authentication on Salesforce API v65.0.",
-        "sources": [SRC_MULE_NOTES, SRC_MULE_REF],
+        "sources": [SRC_SF_LOGIN, SRC_MULE_NOTES, SRC_MULE_REF],
     },
     "SF-JWT-NAMED-USER-TOKEN": {
         "severity": "check",

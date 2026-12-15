@@ -26,6 +26,12 @@ class T(unittest.TestCase):
         self.assertIn("SF-HARDCODED-SECRET", [r for r, _ in got])  # literal password
         self.assertEqual(sum(r == "SF-HARDCODED-SECRET" for r, _ in got), 1)  # token placeholder is fine
 
+    def test_basic_deadlines_cover_dec_jan_and_summer27(self):
+        f = [x for x in scan(S / "legacy-basic") if x.rule == "SF-BASIC-LOGIN"][0]
+        for needle in ("Dec 1 2026", "Dec 15 2026", "Jan 31 2027", "Summer '27", "security token", "Use Any API Auth"):
+            self.assertIn(needle, f.deadline + " " + f.fix)
+        self.assertTrue(any("005132110" in u for u in f.sources))
+
     def test_userpass_v12(self):
         self.assertEqual([r for r, _ in rules("userpass-v12")], ["SF-UP-REMOVED-V12", "SF-UP-RETIRED"])
 
