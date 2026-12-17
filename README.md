@@ -1,10 +1,23 @@
 # mule-salesforce-auth-check
 
+<img src="assets/icon.svg" alt="" width="96">
+
 A free command-line checker that lists every Salesforce login in your Mule 4 apps that will stop working, with file, line, deadline and fix.
 
-By Green Dolphin Software.
+by Green Dolphin Software
 
 The deadlines explained in plain words: [MuleSoft and Salesforce login deadlines](https://greendolphin.ai/blog/mulesoft-salesforce-login-deadlines).
+
+## What it does
+
+- **What:** scans a folder of Mule 4 projects for Salesforce connector connections that stop working (username-password OAuth, Basic Authentication) and for setup checks (JWT, literal credentials).
+- **Who it is for:** teams that run Mule 4 apps with the Salesforce connector and need to know what to migrate before the Salesforce and MuleSoft deadlines.
+- **What it needs:** Python 3.9+ and a folder holding your Mule projects. No network, no Salesforce or Anypoint login, no credentials.
+- **What it does NOT do:** it does not change your files, does not see the Salesforce side (which Connected App or External Client App you use), does not read properties files, and does not check connectors other than the Salesforce connector.
+
+## Install
+
+Nothing to install.
 
 ## Run it
 
@@ -15,7 +28,52 @@ python -m mule_sf_auth_check <folder-with-your-mule-projects>
 python -m mule_sf_auth_check <folder> --json
 ```
 
-Exit code 1 if anything will break, 0 otherwise. The tool reads `pom.xml` and Mule XML as text. It never prints, stores or sends credential values: a finding holds only file, line, rule and element name.
+Run it from the repository folder (or with the package on `PYTHONPATH`).
+
+## Setup
+
+There is no connection, account, token or permission to set up. The tool only reads files on disk.
+
+| Option | Type | Required | Meaning |
+|---|---|---|---|
+| `folder` | path | yes | Folder holding one or more Mule 4 projects. Searched recursively. |
+| `--json` | flag | no (default: text) | Print findings as a JSON list instead of text. |
+
+What it reads: `pom.xml` (to find the `mule-salesforce-connector` version, including a `${property}` version) and every other `.xml` file that declares the Salesforce connector namespace (`http://www.mulesoft.org/schema/mule/salesforce`). It skips the folders `target`, `.git`, `node_modules`, `.mule` and `.idea`. XML comments are ignored. A project's `pom.xml` applies to the XML files below its folder.
+
+## Options and output
+
+### Text output (default)
+
+Each finding prints as `[BREAK]` or `[CHECK]` with rule, file:line, element, title, deadline, fix and source links. Connections that need no action are listed under "No action needed", then one summary line. Credential values are never printed.
+
+### `--json`
+
+Prints a JSON list; one object per finding, including those that need no action (severity `ok`):
+
+```json
+[
+  {
+    "rule": "SF-UP-RETIRED",
+    "severity": "break",
+    "file": "userpass-v12/src/main/mule/sf.xml",
+    "line": 4,
+    "element": "salesforce:oauth-user-pass-connection",
+    "title": "OAuth username-password login stops working",
+    "deadline": "2027-02-20",
+    "fix": "Move to OAuth JWT (or Client Credentials) with an External Client App; see the README migration guide.",
+    "sources": ["https://trailhead.salesforce.com/..."]
+  }
+]
+```
+
+`severity` is `break` (will stop working), `check` (setup check or hygiene) or `ok` (no action needed). `file` is relative to the folder you passed.
+
+### Exit codes
+
+- `0`: no `break` finding.
+- `1`: at least one `break` finding (useful in CI).
+- `2`: the folder does not exist or is not a folder.
 
 ## What it finds
 
@@ -28,11 +86,15 @@ Exit code 1 if anything will break, 0 otherwise. The tool reads `pom.xml` and Mu
 | `SF-HARDCODED-SECRET` literal credential attribute | hygiene | secure property file |
 | OAuth Client Credentials, OAuth SAML, OAuth 2.0 (authorization code) connections | none | no action needed (listed in the summary) |
 
-Limits: it matches the element names `basic-connection`, `oauth-user-pass-connection`, `jwt-connection`, `oauth-client-credentials-connection`, `saml-connection` (or `oauth-saml-connection`) and `config-with-oauth-connection` inside the Salesforce connector namespace. These match the connection names in connector 11.4.0. It cannot see the Salesforce side (which Connected App or External Client App you use) and does not read properties files.
+Limits: it matches the element names `basic-connection`, `oauth-user-pass-connection` (also `oauth-username-password-connection`), `jwt-connection`, `oauth-client-credentials-connection`, `saml-connection` (or `oauth-saml-connection`) and `config-with-oauth-connection` inside the Salesforce connector namespace. These match the connection names in connector 11.4.0. `SF-UP-REMOVED-V12` needs a `pom.xml` with `mule-salesforce-connector` version 12 or higher. The literal-credential check covers the `basic` and `username-password` connections and the attributes `password`, `securityToken`, `token`, `consumerSecret`, `clientSecret` and `storePassword`; a value starting with `${`, `#[`, `![` or `secure::` counts as a placeholder.
 
-## Sample output
+## Example
 
-From three invented sample projects (a username-password app on connector 12, a Basic Authentication app, and an app using the three no-action connection types):
+Command and sample output, from three invented sample projects (a username-password app on connector 12, a Basic Authentication app, and an app using the three no-action connection types):
+
+```
+python -m mule_sf_auth_check tests/samples
+```
 
 ```
 [BREAK] SF-BASIC-LOGIN  legacy-basic/src/main/mule/sf.xml:5  <salesforce:basic-connection>
@@ -64,6 +126,24 @@ No action needed:
 
 4 finding(s), 3 will break, 3 connection(s) need no action. Credential values are never read into this report.
 ```
+
+The exit code of this run is 1.
+
+## Errors and fixes
+
+| Symptom | Cause | What to do |
+|---|---|---|
+| Exit code 2, `not a folder: <path>` | The folder argument does not exist or is a file | Pass the folder that holds your Mule projects |
+| Exit code 1 | At least one `break` finding | Fix the listed connections (see the migration guide below) and run again |
+| No findings for a project you expect to have some | The XML does not declare the Salesforce namespace, the connection element is not one of the names listed above, the config is in a skipped folder, or the settings live in a properties file | Check the element names and folders; the tool cannot see properties files |
+| `python: No module named mule_sf_auth_check` | Run from the wrong folder | Run from the repository folder, or add it to `PYTHONPATH` |
+
+## Limits and privacy
+
+- No time limit, page size, retry, rate limit or size limit is set in the code. It reads files line by line as text, so very large trees take longer.
+- Reads `pom.xml` and Mule XML as text only. Nothing is sent over the network, nothing is stored, and there is no telemetry.
+- A finding holds only the file, line, rule and element name. Credential values are tested but never returned, printed or stored.
+- The deadlines and links in findings come from the sources listed in each finding (read December 13, 2026); check them if you read this later.
 
 ## Migration guide: username-password / Basic to JWT
 
@@ -99,6 +179,14 @@ Steps:
 ## Development
 
 `python -m unittest discover -s tests`. Test samples are invented; no real credentials.
+
+## Versions and changes
+
+See the [commit history](https://github.com/green-dolphin-software/mule-salesforce-auth-check/commits/main). No numbered releases are published.
+
+## Support
+
+https://greendolphin.ai/contact
 
 License: MIT, Copyright (c) 2026 Green Dolphin Software.
 
