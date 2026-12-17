@@ -191,7 +191,7 @@ Steps:
 
 ## Development
 
-`python -m unittest discover -s tests`. Test samples are invented; no real credentials.
+`python -m unittest discover -s tests`. Test samples are invented; no real credentials. `tests/official_dates.json` lists the deadlines from Salesforce Help; a test fails if the shipped rules miss one, and `python release_check.py` must pass before every release.
 
 ## Versions and changes
 

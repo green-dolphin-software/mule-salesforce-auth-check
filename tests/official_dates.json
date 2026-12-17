@@ -1,0 +1,9 @@
+{
+  "source": "https://help.salesforce.com/s/articleView?id=005132110&type=1 (Salesforce Help 005132110) and the MuleSoft Salesforce connector release notes",
+  "checked": "2026-12-17",
+  "rules": {
+    "SF-BASIC-LOGIN": ["Dec 1 2026", "Dec 15 2026", "Jan 31 2027", "Summer '27"],
+    "SF-UP-RETIRED": ["2027-02-20"],
+    "SF-UP-REMOVED-V12": ["12.0.0", "2026-07-21"]
+  }
+}
