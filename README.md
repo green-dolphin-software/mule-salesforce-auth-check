@@ -6,6 +6,10 @@ A free command-line checker that lists every Salesforce login in your Mule 4 app
 
 by Green Dolphin Software
 
+Page: [greendolphin.ai/plugins/mule-login-check](https://greendolphin.ai/plugins/mule-login-check)
+
+Version 1.0.0.
+
 The deadlines explained in plain words: [MuleSoft and Salesforce login deadlines](https://greendolphin.ai/blog/mulesoft-salesforce-login-deadlines).
 
 ## What it does
@@ -17,18 +21,22 @@ The deadlines explained in plain words: [MuleSoft and Salesforce login deadlines
 
 ## Install
 
-Nothing to install.
+Get the files, then run them with Python. There is nothing to install with pip.
+
+- Clone: `git clone https://github.com/green-dolphin-software/mule-salesforce-auth-check`
+- Or open the [repository](https://github.com/green-dolphin-software/mule-salesforce-auth-check) and choose Code, then Download ZIP, or download the source of [release v1.0.0](https://github.com/green-dolphin-software/mule-salesforce-auth-check/releases/tag/v1.0.0) and unzip it.
+- Python 3.9 or newer.
 
 ## Run it
 
-Needs Python 3.9+, nothing to install.
+Needs Python 3.9+ and the folder you got in the Install step.
 
 ```
 python -m mule_sf_auth_check <folder-with-your-mule-projects>
 python -m mule_sf_auth_check <folder> --json
 ```
 
-Run it from the repository folder (or with the package on `PYTHONPATH`).
+Run it from the repository folder (the one that contains `mule_sf_auth_check`), or with the package on `PYTHONPATH`.
 
 ## Setup
 
@@ -49,7 +57,7 @@ Each finding prints as `[BREAK]` or `[CHECK]` with rule, file:line, element, tit
 
 ### `--json`
 
-Prints a JSON list; one object per finding, including those that need no action (severity `ok`):
+Prints a JSON list; one object per finding, including those that need no action (severity `ok`). Shortened example (one finding, source list cut):
 
 ```json
 [
@@ -90,7 +98,7 @@ Limits: it matches the element names `basic-connection`, `oauth-user-pass-connec
 
 ## Example
 
-Command and sample output, from three invented sample projects (a username-password app on connector 12, a Basic Authentication app, and an app using the three no-action connection types):
+Command and its real output, run on the four small sample projects in `tests/samples` (a username-password app on connector 12, a Basic Authentication app with a literal password, an app with a JWT connection, and an app using the three no-action connection types). The samples are made up for testing and hold no real credentials:
 
 ```
 python -m mule_sf_auth_check tests/samples
@@ -108,6 +116,11 @@ python -m mule_sf_auth_check tests/samples
     Attribute 'password' holds a literal value instead of a placeholder
     deadline: none (hygiene)
     fix: Move the value to a secure property file. (The value is not shown by this tool.)
+[CHECK] SF-JWT-NAMED-USER-TOKEN  ok-jwt/src/main/mule/sf.xml:4  <salesforce:jwt-connection>
+    JWT login: check the External Client App setting in Salesforce
+    deadline: none (setup check)
+    fix: In the Salesforce external client app, disable 'Issue JSON Web Token (JWT)-based access tokens for named users' so Salesforce returns an opaque token.
+    source: https://docs.mulesoft.com/salesforce-connector/latest/salesforce-connector-studio
 [BREAK] SF-UP-RETIRED  userpass-v12/src/main/mule/sf.xml:4  <salesforce:oauth-user-pass-connection>
     OAuth username-password login stops working
     deadline: 2027-02-20
@@ -124,7 +137,7 @@ No action needed:
   ok-other/src/main/mule/sf.xml:7  <salesforce:saml-connection>  OAuth SAML connection
   ok-other/src/main/mule/sf.xml:10  <salesforce:config-with-oauth-connection>  OAuth 2.0 (authorization code) connection
 
-4 finding(s), 3 will break, 3 connection(s) need no action. Credential values are never read into this report.
+5 finding(s), 3 will break, 3 connection(s) need no action. Credential values are never read into this report.
 ```
 
 The exit code of this run is 1.
@@ -182,7 +195,7 @@ Steps:
 
 ## Versions and changes
 
-See the [commit history](https://github.com/green-dolphin-software/mule-salesforce-auth-check/commits/main). No numbered releases are published.
+See the [commit history](https://github.com/green-dolphin-software/mule-salesforce-auth-check/commits/main). Current release: [v1.0.0](https://github.com/green-dolphin-software/mule-salesforce-auth-check/releases/tag/v1.0.0).
 
 ## Support
 
