@@ -8,7 +8,7 @@ by Green Dolphin Software
 
 Page: [greendolphin.ai/plugins/mule-login-check](https://greendolphin.ai/plugins/mule-login-check)
 
-Version 1.0.0.
+Version 1.0.1.
 
 The deadlines explained in plain words: [MuleSoft and Salesforce login deadlines](https://greendolphin.ai/blog/mulesoft-salesforce-login-deadlines).
 
@@ -24,7 +24,7 @@ The deadlines explained in plain words: [MuleSoft and Salesforce login deadlines
 Get the files, then run them with Python. There is nothing to install with pip.
 
 - Clone: `git clone https://github.com/green-dolphin-software/mule-salesforce-auth-check`
-- Or open the [repository](https://github.com/green-dolphin-software/mule-salesforce-auth-check) and choose Code, then Download ZIP, or download the source of [release v1.0.0](https://github.com/green-dolphin-software/mule-salesforce-auth-check/releases/tag/v1.0.0) and unzip it.
+- Or open the [repository](https://github.com/green-dolphin-software/mule-salesforce-auth-check) and choose Code, then Download ZIP, or download the source of [release v1.0.1](https://github.com/green-dolphin-software/mule-salesforce-auth-check/releases/tag/v1.0.1) and unzip it.
 - Python 3.9 or newer.
 
 ## Run it
@@ -195,7 +195,9 @@ Steps:
 
 ## Versions and changes
 
-See the [commit history](https://github.com/green-dolphin-software/mule-salesforce-auth-check/commits/main). Current release: [v1.0.0](https://github.com/green-dolphin-software/mule-salesforce-auth-check/releases/tag/v1.0.0).
+- **1.0.1** Use this version. v1.0.0 was cut from older code: it names only Summer 2027 for the Basic Authentication finding and misses the Dec 1 2026, Dec 15 2026 and Jan 31 2027 dates and the "No action needed" list.
+
+See the [commit history](https://github.com/green-dolphin-software/mule-salesforce-auth-check/commits/main). Current release: [v1.0.1](https://github.com/green-dolphin-software/mule-salesforce-auth-check/releases/tag/v1.0.1).
 
 ## Support
 
