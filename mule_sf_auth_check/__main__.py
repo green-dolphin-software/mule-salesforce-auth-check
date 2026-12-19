@@ -11,7 +11,7 @@ from .scanner import scan
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="mule-sf-auth-check",
-                                 description="List Salesforce logins in Mule 4 apps that will stop working.")
+                                 description="Green Dolphin Login Check: list Salesforce logins in Mule 4 apps that will stop working. Compatible with MuleSoft.")
     ap.add_argument("folder", help="folder holding one or more Mule 4 projects")
     ap.add_argument("--json", action="store_true", help="machine-readable output")
     a = ap.parse_args(argv)

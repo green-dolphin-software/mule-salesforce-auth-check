@@ -1,2 +1,2 @@
 """mule-salesforce-auth-check, by Green Dolphin Software."""
-__version__ = "1.0.1"
+__version__ = "1.0.2"
