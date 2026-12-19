@@ -1,12 +1,16 @@
-# mule-salesforce-auth-check
+# Green Dolphin Login Check
 
 <img src="assets/icon.svg" alt="" width="96">
 
 A free command-line checker that lists every Salesforce login in your Mule 4 apps that will stop working, with file, line, deadline and fix.
 
+Compatible with MuleSoft.
+
 by Green Dolphin Software
 
 Page: [greendolphin.ai/plugins/mule-login-check](https://greendolphin.ai/plugins/mule-login-check)
+
+This tool is independent of MuleSoft and Salesforce and is not endorsed by either. MuleSoft is a trademark of Salesforce, Inc.
 
 Version 1.0.1.
 
